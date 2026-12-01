@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>OKS — обновления</title>
+<style>
+  :root {
+    --bg: #15161a; --card: #1d1e24; --ink: #eaf0fa; --muted: #8e99ac;
+    --accent: #2c7ef8; --ok: #4fd08a; --warn: #ffb020; --line: #2a2c34;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 24px 16px 48px;
+  }
+  .wrap { max-width: 560px; margin: 0 auto; }
+  h1 { font-size: 22px; margin: 0 0 2px; }
+  .sub { color: var(--muted); font-size: 14px; margin-bottom: 22px; }
+  .card {
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 16px; padding: 18px; margin-bottom: 14px;
+  }
+  .version { font-size: 30px; font-weight: 700; letter-spacing: .3px; }
+  .date { color: var(--muted); font-size: 13px; margin-top: 2px; }
+  .status { margin-top: 14px; font-size: 14px; padding: 10px 12px; border-radius: 10px; }
+  .status.ok { background: rgba(79,208,138,.12); color: var(--ok); }
+  .status.old { background: rgba(255,176,32,.12); color: var(--warn); }
+  .status.unknown { background: rgba(142,153,172,.12); color: var(--muted); }
+  h2 { font-size: 15px; margin: 0 0 10px; color: var(--muted);
+       text-transform: uppercase; letter-spacing: .6px; }
+  ul { margin: 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  a.dl {
+    display: block; text-align: center; text-decoration: none;
+    background: var(--accent); color: #fff; font-weight: 600;
+    padding: 14px; border-radius: 12px; margin-top: 4px;
+  }
+  .meta { color: var(--muted); font-size: 12px; margin-top: 10px; word-break: break-all; }
+  code { font-family: ui-monospace, Consolas, monospace; color: var(--ink); }
+  ol { margin: 0; padding-left: 20px; }
+  ol li { margin-bottom: 8px; }
+  .note { color: var(--muted); font-size: 13px; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 26px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>OKS</h1>
+  <div class="sub">обновления приложения</div>
+
+  <div class="card">
+    <div class="version" id="version">—</div>
+    <div class="date" id="date"></div>
+    <div class="status unknown" id="status">Проверяю вашу версию…</div>
+  </div>
+
+  <div class="card">
+    <h2>Что изменилось</h2>
+    <ul id="notes"></ul>
+  </div>
+
+  <div class="card">
+    <a class="dl" id="download" href="#" download>Скачать APK</a>
+    <div class="meta">
+      <div id="filesize"></div>
+      <div>sha256: <code id="sha256"></code></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Как установить</h2>
+    <ol>
+      <li>Скачайте файл по кнопке выше.</li>
+      <li>Откройте его из уведомления или «Загрузок». Android спросит разрешение
+          «Устанавливать из этого источника» — разрешите один раз.</li>
+      <li>Установите поверх старой версии. Данные и ключи сохранятся; история
+          переписки в приложении не хранится, поэтому она как обычно подтянется из чата.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Если что-то не работает</h2>
+    <ul>
+      <li><b>«Не удаётся подключиться».</b> Сначала проверьте обновление здесь:
+          после изменения протокола старые версии перестают входить.</li>
+      <li><b>Аккаунт заблокировали.</b> Нужен новый номер: приложение войдёт в него
+          как в новый аккаунт, переписка не сохранится. Это ограничение транспорта, а не приложения.</li>
+      <li><b>Не ставится APK.</b> Удалите старую версию только если согласны потерять
+          локальные ключи; обычно установка «поверх» проходит без удаления.</li>
+    </ul>
+  </div>
+
+  <footer>
+    Никакой аналитики на этой странице нет: только этот файл и APK.
+  </footer>
+</div>
+
+<script>
+// ─── единственное, что правится при релизе ───────────────────────────────────
+const RELEASE = {
+  version: "0.13.1",
+  date: "01.12.2026",
+  apk: "oks-0.13.1.apk",
+  size: "124 KB",
+  sha256: "e8ff55d36276ffb57e61e35b8776d8b11ce7fe3efc4bcc23a26bad58406ac404",
+  notes: [
+    "Приложение называется OKS: прежнее рабочее имя «Химера» больше не используется",
+    "Новый идентификатор пакета com.oksymoron.client: ставится рядом со старыми сборками, их нужно удалить вручную",
+    "Шифрование работает на Android 12+: согласование ключа переведено на P-256, на Android 13 X25519 нет",
+    "Ключи пересоздаются: при первом запуске после обновления собеседники обменяются ключами заново",
+    "Обмен ключами в диалоге и сверка 12 групп цифр; предупреждение при смене ключа",
+    "Запрет открытых данных: текст не уходит открытым, вложения заблокированы до шифрования",
+    "Файлы и голосовые пока без шифрования — следующий шаг"
+  ]
+};
+// ─────────────────────────────────────────────────────────────────────────────
+
+const $ = (id) => document.getElementById(id);
+
+function cmp(a, b) {
+  const pa = String(a).split(".").map(Number);
+  const pb = String(b).split(".").map(Number);
+  for (let i = 0; i < Math.max(pa.length, pb.length); i++) {
+    const x = pa[i] || 0, y = pb[i] || 0;
+    if (x !== y) return x < y ? -1 : 1;
+  }
+  return 0;
+}
+
+$("version").textContent = "версия " + RELEASE.version;
+$("date").textContent = "от " + RELEASE.date;
+$("notes").innerHTML = RELEASE.notes.map((n) => "<li>" + n + "</li>").join("");
+$("download").setAttribute("href", RELEASE.apk);
+$("filesize").textContent = "размер: " + RELEASE.size;
+$("sha256").textContent = RELEASE.sha256;
+
+// ?v=0.9.2 — приложение передаёт свою версию, чтобы человек не сравнивал вручную
+const mine = new URLSearchParams(location.search).get("v");
+const status = $("status");
+if (!mine) {
+  status.className = "status unknown";
+  status.textContent = "Ваша версия: " + RELEASE.version + " (если вы её не обновляли)";
+} else if (cmp(mine, RELEASE.version) < 0) {
+  status.className = "status old";
+  status.textContent = "У вас " + mine + ", актуальная — " + RELEASE.version + ". Обновитесь.";
+} else if (cmp(mine, RELEASE.version) === 0) {
+  status.className = "status ok";
+  status.textContent = "У вас актуальная версия " + mine + ".";
+} else {
+  status.className = "status unknown";
+  status.textContent = "У вас " + mine + " — новее опубликованной (" + RELEASE.version + ").";
+}
+</script>
+
+<noscript>
+  <div class="wrap"><div class="card">
+    Для этой страницы нужен JavaScript. Если он отключён — скачайте APK из
+    раздела Releases этого репозитория.
+  </div></div>
+</noscript>
+</body>
+</html>
