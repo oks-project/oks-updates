@@ -43,6 +43,14 @@
   ol { margin: 0; padding-left: 20px; }
   ol li { margin-bottom: 8px; }
   .note { color: var(--muted); font-size: 13px; }
+  .warn-card { border-color: rgba(255,176,32,.55); background: rgba(255,176,32,.07); }
+  .warn-title {
+    color: var(--warn); font-weight: 700; margin: 0 0 10px;
+    font-size: 16px; text-transform: none; letter-spacing: 0;
+  }
+  .warn-card p { margin: 0 0 10px; }
+  .warn-card ol { margin: 0 0 10px; }
+  .warn-card code { word-break: break-all; }
   footer { color: var(--muted); font-size: 12px; text-align: center; margin-top: 26px; }
 </style>
 </head>
@@ -68,6 +76,32 @@
       <div id="filesize"></div>
       <div>sha256: <code id="sha256"></code></div>
     </div>
+  </div>
+
+  <div class="card warn-card">
+    <h2 class="warn-title">⚠ Play Protect может назвать файл опасным — это ожидаемо</h2>
+    <p>Google ругается не на вирус, а на профиль приложения: APK подписан нашим ключом,
+       в Google Play его нет, а по ТЗ оно умеет <b>принимать SMS</b> (резервная команда
+       стирания). Сочетание «принимает SMS + ходит в сеть» для автоматической проверки
+       выглядит подозрительно, поэтому она помечает файл как неизвестный или опасный.
+       Предупреждение будет появляться при каждом обновлении: каждый новый APK проверяется
+       заново.</p>
+    <p>Файл собран из исходников проекта; контрольная сумма показана выше — по ней видно,
+       что скачан целый файл, а не подмена.</p>
+    <p><b>Что делать:</b></p>
+    <ol>
+      <li>В предупреждении выбрать <b>«Всё равно установить»</b> (может называться
+          «Установить без проверки»). Приложение при этом не удаляется, проверка —
+          это эвристика, а не обнаружение вируса.</li>
+      <li>Если кнопка «Установить» серая и установка «висит» — нажать «Отменить»,
+          перезагрузить телефон и открыть APK из «Загрузок», а не из браузера.
+          Перед установкой можно временно выключить проверку: Play Маркет → Play Protect →
+          шестерёнка → «Проверять приложения».</li>
+      <li>На тестовых устройствах надёжнее ставить через adb — эта проверка не вмешивается:
+          <code id="adbcmd">adb install -r --no-streaming</code>.</li>
+    </ol>
+    <p class="note">Отключать SMS-канал из-за предупреждения не нужно: это требование ТЗ
+       (резервное стирание по SMS). На работу приложения проверка не влияет.</p>
   </div>
 
   <div class="card">
@@ -137,6 +171,8 @@ $("notes").innerHTML = RELEASE.notes.map((n) => "<li>" + n + "</li>").join("");
 $("download").setAttribute("href", RELEASE.apk);
 $("filesize").textContent = "размер: " + RELEASE.size;
 $("sha256").textContent = RELEASE.sha256;
+// Команда для тестовых устройств: имя файла берётся из RELEASE, чтобы не устаревать.
+$("adbcmd").textContent = "adb install -r --no-streaming " + RELEASE.apk;
 
 // ?v=0.9.2 — приложение передаёт свою версию, чтобы человек не сравнивал вручную
 const mine = new URLSearchParams(location.search).get("v");
